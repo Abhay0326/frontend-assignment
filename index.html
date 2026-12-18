@@ -84,13 +84,16 @@
       </div>
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr id="tableHeader">
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <p class="table-scroll-hint">Swipe the table to view all columns</p>
+    <div class="table-scroll" role="region" aria-label="Work items table" tabindex="0">
+      <table class="work-table">
+        <thead>
+          <tr id="tableHeader">
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
   </main>
 
   <script type="module" src="app.js"></script>
