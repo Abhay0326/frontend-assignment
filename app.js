@@ -141,7 +141,7 @@ async function main() {
   const res = await fetch("data/work-items.json");
   let { today, items } = await res.json();
 
-  items=sortRowsBy(items,"id");
+  items=sortRowsBy(items,"priority",-1);
   let filteredItems = items;
   const clients = [...new Set(items.map((i) => i.client))];
   document.getElementById("subtitle").textContent = `${items.length} items across ${clients.length} clients`;
@@ -383,4 +383,5 @@ async function main() {
   renderRows();
 }
 
+//Devloped BY @Abhay0326
 main();
