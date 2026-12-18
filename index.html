@@ -29,24 +29,64 @@
   </aside>
 
   <main class="main">
+    <div class="theme-control">
+      <span class="theme-icon theme-icon-light" aria-hidden="true">☀</span>
+      <label class="theme-toggle" title="Toggle dark and light mode">
+        <input id="theme-toggle" type="checkbox" aria-label="Dark mode">
+        <span class="theme-toggle-track" aria-hidden="true">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+      </label>
+      <span class="theme-icon theme-icon-dark" aria-hidden="true">☾</span>
+      <label class="system-theme-option" title="Use system default">
+        <input id="theme-system" type="radio" name="theme-mode" value="system" aria-label="System default">
+        <span>System</span>
+      </label>
+    </div>
     <header class="page-head">
       <p class="eyebrow">Production</p>
       <h1>All work</h1>
       <p class="subtitle" id="subtitle"></p>
+      <div class="filters" aria-label="Filter work items">
+        <label for="filter-column">Filter</label>
+        <div class="custom-select">
+          <select id="filter-column" aria-label="Filter column">
+            <option value="">All columns</option>
+            <option value="title">Title</option>
+            <option value="id">ID</option>
+            <option value="client">Client</option>
+            <option value="brand">Brand</option>
+            <option value="type">Type</option>
+            <option value="priority">Priority</option>
+            <option value="status">Status</option>
+            <option value="owners">Owner</option>
+            <option value="due">Due</option>
+          </select>
+          <button class="select-button" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span>All columns</span><span class="select-arrow" aria-hidden="true"></span>
+          </button>
+          <ul class="select-menu" role="listbox"></ul>
+        </div>
+        <div class="custom-select">
+          <select id="filter-value" aria-label="Filter value" disabled>
+            <option value="">Select a value</option>
+          </select>
+          <button class="select-button" type="button" aria-haspopup="listbox" aria-expanded="false" disabled>
+            <span>Select a value</span><span class="select-arrow" aria-hidden="true"></span>
+          </button>
+          <ul class="select-menu" role="listbox"></ul>
+        </div>
+        <input id="filter-text" class="filter-text" type="text" placeholder="Enter a value" aria-label="Filter value" hidden>
+        <div id="due-filter" class="due-filter" hidden>
+          <input id="due-month" class="filter-text due-filter-input" type="text" inputmode="numeric" placeholder="Month" aria-label="Due month">
+          <input id="due-date" class="filter-text due-filter-input" type="number" min="1" max="31" placeholder="Date" aria-label="Due date">
+        </div>
+      </div>
     </header>
 
     <table class="work-table">
       <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
+        <tr id="tableHeader">
         </tr>
       </thead>
       <tbody id="rows"></tbody>
